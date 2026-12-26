@@ -201,11 +201,11 @@ function buildSampleClients() {
 
 function seedInitialClientsIfNeeded() {
   try {
-    const alreadySeeded = localStorage.getItem(SEEDED_FLAG_KEY);
+    const seedState = localStorage.getItem(SEEDED_FLAG_KEY);
     const existing = loadClients();
-    if (!alreadySeeded && existing.length === 0) {
+    if (!seedState && existing.length === 0) {
       if (saveClients(buildSampleClients())) {
-        localStorage.setItem(SEEDED_FLAG_KEY, '1');
+        localStorage.setItem(SEEDED_FLAG_KEY, 'seeded');
       }
     }
   } catch (err) {
@@ -531,7 +531,11 @@ function loadSampleClients() {
 
   const merged = Array.from(byId.values());
   if (saveClients(merged)) {
-    localStorage.setItem(SEEDED_FLAG_KEY, '1');
+    try {
+      localStorage.setItem(SEEDED_FLAG_KEY, 'seeded');
+    } catch (err) {
+      console.error('Seed flag update failed:', err);
+    }
     renderClients();
     showClientNotice('3 Sri Lankan sample policies loaded & saved.');
   }
@@ -539,12 +543,20 @@ function loadSampleClients() {
 
 function clearAllClients() {
   if (!confirm('Delete all saved client policies from this browser?')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(SEEDED_FLAG_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(SEEDED_FLAG_KEY, 'cleared');
+  } catch (err) {
+    console.error('Clear failed:', err);
+    showClientNotice('Could not clear browser storage.', true);
+    setBackupStatus('Could not clear browser storage.', true);
+    return;
+  }
   syncCounts();
   renderClients();
   renderDashboard();
   showClientNotice('All saved client policies cleared.');
+  setBackupStatus('Cleared all clients. Sample data will stay off until you tap Sample Data.');
 }
 
 /* ---------------- PHASE 4: MATURITY CALCULATOR ---------------- */
@@ -884,7 +896,11 @@ function handleBackupImport(event) {
       const merged = Array.from(byId.values());
 
       if (saveClients(merged)) {
-        localStorage.setItem(SEEDED_FLAG_KEY, '1');
+        try {
+          localStorage.setItem(SEEDED_FLAG_KEY, 'seeded');
+        } catch (err) {
+          console.error('Seed flag update failed:', err);
+        }
         renderClients();
         renderDashboard();
         setBackupStatus(`Imported ${imported.length} client(s). Total saved: ${merged.length}.`);
