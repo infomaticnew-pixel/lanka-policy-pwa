@@ -1,0 +1,34 @@
+/* Custom mobile-first polish for LankaCover PWA */
+html, body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn {
+  color: #64748B;
+  min-height: 52px;
+}
+
+.nav-btn.is-active {
+  color: #0F2942;
+  background-color: #E6F4F1;
+}
+
+.nav-btn.is-active svg {
+  color: #0D9488;
+}
+
+.due-pill-soon {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.due-pill-overdue {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.due-pill-ok {
+  background-color: #DCFCE7;
+  color: #166534;
+}
