@@ -2,7 +2,7 @@
   "name": "LankaCover — Insurance Advisor CRM",
   "short_name": "LankaCover",
   "description": "Mobile-first renewal reminders, birthday alerts, and maturity calculator for Sri Lankan insurance advisors.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -10,10 +10,16 @@
   "theme_color": "#0F2942",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F2942'/%3E%3Cpath d='M96 34l52 22v42c0 36-22 61-52 72-30-11-52-36-52-72V56l52-22z' fill='%230D9488'/%3E%3Ctext x='96' y='114' font-size='44' font-family='Arial,sans-serif' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ELC%3C/text%3E%3C/svg%3E",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
